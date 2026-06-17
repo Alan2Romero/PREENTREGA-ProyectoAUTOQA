@@ -1,15 +1,27 @@
-from selenium import webdriver
-from selenium.webdriver.common.by import By
-from selenium.webdriver.common.keys import Keys
+from page.login_page import LoginPage
+from utils.logger import logger
 
-def test_login_validation(login_in_driver):
-    try:
-        driver = login_in_driver
-        # VALIDACION
-        assert "/inventory.html" in driver.current_url()
-    except Exception as e:
-        print(f"Error en test Login: {e}")
-        
 
+def test_login_validation(driver):
+    login_page = LoginPage(driver)
+
+    logger.info("Inicializando el driver para test_login")
+    logger.info("Ingresando los datos de entrada para la prueba")
+    login_page.login("standard_user", "secret_sauce")
+    logger.info("Iniciando sesion...")
+
+
+    assert "/inventory.html" in driver.current_url, "No se redirigio al inventario"
+    logger.info("Sesion iniciada correctamente")
+
+def test_login_invalid_password(driver):
+    login_page = LoginPage(driver)
+    
+    login_page.login("standard_user", "123456")
+
+    error = login_page.get_error_password_message()
+
+    # assert "Epic sadface: Username and password do not match any user in this service" in error
+    assert error == "hola"
 
 
