@@ -1,7 +1,8 @@
 from page.login_page import LoginPage
 from utils.logger import logger
+import pytest
 
-
+@pytest.mark.SMOKE
 def test_login_validation(driver):
     login_page = LoginPage(driver)
 
@@ -14,6 +15,7 @@ def test_login_validation(driver):
     assert "/inventory.html" in driver.current_url, "No se redirigio al inventario"
     logger.info("Sesion iniciada correctamente")
 
+@pytest.mark.SMOKE
 def test_login_invalid_password(driver):
     login_page = LoginPage(driver)
     

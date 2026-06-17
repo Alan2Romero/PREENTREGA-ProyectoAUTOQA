@@ -5,18 +5,21 @@ import pytest
 from page.login_page import LoginPage
 from page.inventory_page import InventoryPage
 
+@pytest.mark.SMOKE
 def test_inventory_title(driver_logged):
     inventory_page = InventoryPage(driver_logged)
 
     titulo = driver_logged.title
     assert titulo == "Swag Labs", "El titulo de la pagina a la que se accede no es correcto"
 
+@pytest.mark.SMOKE
 def test_productos_visibles(driver_logged):
     inventory_page = InventoryPage(driver_logged)
 
     productos = driver_logged.find_elements(By.CLASS_NAME,"inventory-item")
     assert len(productos) > 0
 
+@pytest.mark.SMOKE
 def test_ui_elements(driver_logged):
     inventory_page = InventoryPage(driver_logged)
 

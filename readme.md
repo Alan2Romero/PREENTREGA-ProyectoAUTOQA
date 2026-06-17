@@ -3,13 +3,15 @@
 ## Descripcion
 Proyecto de Automatizacion de pruebas realizado con Python, Selenium Webdriver y Pytest.
 
-El objetivo del proyecto es automatizar diversas pruebas funcionales de una aplicacion web.
+El objetivo del proyecto es automatizar diversas pruebas funcionales de una aplicacion web y de una API.
 
 ## Tecnologias Usadas
 - Python
 - Selenium WebDriver
 - Pytest
 - Pytest HTML
+- Pytest Check
+- Requests
 - Git
 
 ## Instalacion 
@@ -22,6 +24,12 @@ El objetivo del proyecto es automatizar diversas pruebas funcionales de una apli
 
 ## Funcionamiento de pruebas
 
-- test_cart: 
-- test_inventory:
-- test_login: 
+- test_cart: (Etiqueta smoke)
+- test_inventory: (Etiqueta smoke)
+- test_login:  (Etiqueta smoke)
+- test_api (Etiqueta API)
+### Para ejecutar con etiquetas: py -m pytest -m "smoke and api"
+
+
+## COMO LEER REPORTES
+Simplemente abrir el archivo "report.html"

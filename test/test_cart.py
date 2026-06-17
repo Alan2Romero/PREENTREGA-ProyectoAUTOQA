@@ -4,6 +4,7 @@ import pytest
 
 from page.login_page import LoginPage
 
+@pytest.mark.SMOKE
 def test_login_validation(driver):
     login_page = LoginPage(driver)
 
@@ -11,6 +12,7 @@ def test_login_validation(driver):
 
     assert "/inventory.html" in driver.current_url, "No se redirigio al inventario"
 
+@pytest.mark.SMOKE
 def test_cart(login_in_driver):
     driver = login_in_driver
 
